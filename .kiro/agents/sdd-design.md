@@ -1,7 +1,7 @@
 ---
 name: sdd-design
 description: 'SDD: writes specs/<feature-name>/design.md (DDD domain model + layered design). Used by /spec-design.'
-model: claude-opus-5
+model: claude-opus
 tools: ["read", "glob", "grep", "write"]
 resources:
   - file://.claude/rules/product.md

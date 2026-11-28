@@ -1,7 +1,7 @@
 ---
 name: sdd-review-requirements
 description: 'SDD: read-only review of specs/<feature-name>/requirements.md for ambiguities, gaps, conflicts and untestable criteria. Used by /review-requirements.'
-model: claude-opus-5
+model: claude-opus
 tools: ["read", "glob", "grep"]
 resources:
   - file://.claude/rules/product.md

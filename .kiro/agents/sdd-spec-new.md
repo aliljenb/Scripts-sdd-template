@@ -1,7 +1,7 @@
 ---
 name: sdd-spec-new
 description: 'SDD: scaffolds a new specs/<feature-name>/ folder. Used by /spec-new.'
-model: claude-haiku-5
+model: claude-haiku
 tools: ["read", "glob", "grep", "write"]
 resources:
   - file://.claude/rules/structure.md

@@ -1,7 +1,7 @@
 ---
 name: sdd-tasks
 description: 'SDD: writes specs/<feature-name>/tasks.md (file-by-file checklist). Used by /spec-tasks.'
-model: claude-sonnet-5
+model: claude-sonnet
 tools: ["read", "glob", "grep", "write"]
 resources:
   - file://.claude/rules/product.md

@@ -21,8 +21,8 @@ This skill is read-only analysis — it reports findings, it does not edit code 
 
 ## Reporting
 
-Output as a table: ID | Type | Finding | Why it matters | Question for the author | Severity (High/Med/Low).
+Output as a table: ID | Type | Finding | Why it matters | Question for the author.
 Cite the exact requirement text. If unsure, ask, do not guess.
-Limit: top 15 findings, ranked by risk.
+Limit: top 3 High findings, ranked by risk.
 
 Do not fix issues yourself — this skill only reports; fixes go back through `/spec-requirements`.

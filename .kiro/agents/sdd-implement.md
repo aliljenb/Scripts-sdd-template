@@ -1,7 +1,7 @@
 ---
 name: sdd-implement
 description: 'SDD: implements tasks from an approved tasks.md. Used by /implement-task.'
-model: claude-sonnet-5
+model: claude-sonnet
 tools: ["read", "glob", "grep", "write", "shell"]
 resources:
   - file://.claude/rules/product.md

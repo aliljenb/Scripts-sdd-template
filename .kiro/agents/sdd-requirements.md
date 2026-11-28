@@ -1,7 +1,7 @@
 ---
 name: sdd-requirements
 description: 'SDD: writes specs/<feature-name>/requirements.md (user stories + acceptance criteria). Used by /spec-requirements.'
-model: claude-opus-5
+model: claude-opus
 tools: ["read", "glob", "grep", "write"]
 resources:
   - file://.claude/rules/product.md

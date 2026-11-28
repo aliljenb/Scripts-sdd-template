@@ -1,7 +1,7 @@
 ---
 name: sdd-review
 description: 'SDD: read-only audit of an implementation against its spec. Used by /review.'
-model: claude-opus-5
+model: claude-opus
 tools: ["read", "glob", "grep", "shell"]
 resources:
   - file://.claude/rules/product.md
