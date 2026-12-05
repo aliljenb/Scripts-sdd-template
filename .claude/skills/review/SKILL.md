@@ -2,15 +2,13 @@
 name: review
 description: SDD - Review a feature's implementation against its approved requirements.md/design.md/tasks.md — checks task completion, DDD layering purity, and SRP.
 model: opus
-argument-hint: "<feature-name>"
-context: fork
+argument-hint: [feature-name]
 disable-model-invocation: true
+allowed-tools: Read Glob Grep Bash(pytest:*) Bash(ruff:*) Bash(mypy:*) Bash(git diff:*) Bash(git log:*)
 ---
 
-> **Arguments:** `<feature-name>` is the first argument passed to the `/review` command.
-
-Review the implementation of feature **<feature-name>** against its spec. Read
-`specs/<feature-name>/requirements.md`, `specs/<feature-name>/design.md`, and `specs/<feature-name>/tasks.md`
+Review the implementation of feature **$0** against its spec. Read
+`specs/$0/requirements.md`, `specs/$0/design.md`, and `specs/$0/tasks.md`
 in full before looking at any code.
 
 This skill is read-only analysis — it reports findings, it does not edit

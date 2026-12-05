@@ -7,8 +7,8 @@ disable-model-invocation: true
 allowed-tools: Read Glob Grep
 ---
 
-Review the requirements spec of feature **$1**.
-Read `specs/$1/requirements.md` in full.
+Review the requirements spec of feature **$0**.
+Read `specs/$0/requirements.md` in full.
 
 This skill is read-only analysis — it reports findings, it does not edit code or spec files.
 
