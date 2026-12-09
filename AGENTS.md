@@ -67,3 +67,15 @@ phase seems to need a change outside it, stop and tell the user instead.
 - **Single Responsibility**: every module/class has exactly one reason to
   change. Design docs must state each new module's single responsibility;
   implementation and review both check code against that statement.
+
+## GitHub Copilot notes
+
+- Copilot CLI discovers the phase skills directly from `.claude/skills/`
+  (no copy exists); invoke them as `/spec-new`, `/spec-requirements`, etc.
+  Claude-only frontmatter (`model`, `context: fork`, `allowed-tools`) is
+  ignored, so pick the model yourself (`/model`) and respect each skill's
+  "Only write to" rule manually.
+- `.github/copilot-instructions.md` and `.github/instructions/*.instructions.md`
+  are thin pointers to `.claude/rules/`; edit the rules there, not the pointers.
+- Copilot has no deny-list from `.claude/settings.json`: never read
+  `specs/**/prompt.txt` or `prompts.txt`.
