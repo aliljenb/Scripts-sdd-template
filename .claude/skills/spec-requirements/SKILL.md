@@ -2,9 +2,9 @@
 name: spec-requirements
 description: SDD - Generate requirements.md for a new feature or bugfix.md for a bug, following the project's SDD template.
 model: opus
-argument-hint: [feature-name]
-disable-model-invocation: true      # only run when the user explicitly types /spec-requirements
-allowed-tools: Read Write Glob Grep # no Bash/Edit — this phase never touches code
+argument-hint: "[feature-name]"
+disable-model-invocation: true
+allowed-tools: Read Write Glob Grep
 ---
 
 If not already existing, generate `specs/$0/requirements.md` using the template at `skills/spec-requirements/template.md`

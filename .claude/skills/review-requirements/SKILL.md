@@ -2,7 +2,7 @@
 name: review-requirements
 description: SDD - Review a feature's requirements.
 model: opus
-argument-hint: [feature-name]
+argument-hint: "[feature-name]"
 disable-model-invocation: true
 allowed-tools: Read Glob Grep
 ---

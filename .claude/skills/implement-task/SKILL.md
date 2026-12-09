@@ -2,7 +2,7 @@
 name: implement-task
 description: SDD - Implement one or more tasks from a feature's tasks.md, writing code that follows the approved design's domain model, DDD layering, and SRP.
 model: sonnet
-argument-hint: [feature-name] [task-reference]
+argument-hint: "[feature-name] [task-reference]"
 disable-model-invocation: true
 allowed-tools: Read Write Edit Glob Grep Bash(pytest:*) Bash(ruff:*) Bash(mypy:*) Bash(git:*)
 ---

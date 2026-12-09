@@ -2,7 +2,7 @@
 name: spec-new
 description: SDD - Set up a new feature spec folder from the templates
 model: haiku
-argument-hint: [feature-name]
+argument-hint: "[feature-name]"
 disable-model-invocation: true
 allowed-tools: Bash(mkdir:*) Bash(cp:*) Read Write Edit
 ---

@@ -2,7 +2,7 @@
 name: review
 description: SDD - Review a feature's implementation against its approved requirements.md/design.md/tasks.md — checks task completion, DDD layering purity, and SRP.
 model: opus
-argument-hint: [feature-name]
+argument-hint: "[feature-name]"
 disable-model-invocation: true
 allowed-tools: Read Glob Grep Bash(pytest:*) Bash(ruff:*) Bash(mypy:*) Bash(git diff:*) Bash(git log:*)
 ---

@@ -2,9 +2,9 @@
 name: spec-design
 description: SDD - Generate design.md for a feature — a DDD domain model plus application/infrastructure/API layering — following the project's SDD template.
 model: opus
-argument-hint: [feature-name]
-disable-model-invocation: true      # only run when the user explicitly types /spec-design
-allowed-tools: Read Write Glob Grep # no Bash/Edit — this phase never touches code
+argument-hint: "[feature-name]"
+disable-model-invocation: true
+allowed-tools: Read Write Glob Grep
 ---
 
 If not already existing, generate `specs/$0/design.md` using the template at

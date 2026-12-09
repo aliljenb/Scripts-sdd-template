@@ -2,9 +2,9 @@
 name: spec-tasks
 description: SDD - Generate tasks.md for a feature — a file-by-file implementation checklist derived from design.md — following the project's SDD template.
 model: sonnet
-argument-hint: [feature-name]
-disable-model-invocation: true      # only run when the user explicitly types /spec-tasks
-allowed-tools: Read Write Glob Grep # no Bash/Edit — this phase never touches code
+argument-hint: "[feature-name]"
+disable-model-invocation: true
+allowed-tools: Read Write Glob Grep
 ---
 
 If not already existing, generate `specs/$0/tasks.md` using the template at
