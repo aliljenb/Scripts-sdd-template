@@ -1,52 +1,61 @@
 ---
 name: review
-description: SDD - Review a feature's implementation against its approved requirements.md/design.md/tasks.md — checks task completion, DDD layering purity, and SRP.
+description: SDD - Review a change's implementation against its OpenSpec artifacts (proposal, specs, design.md, tasks.md) - task completion, scenario coverage, DDD layering and SRP.
 model: opus
-argument-hint: "[feature-name]"
+context: fork
+argument-hint: "[change-name]"
 disable-model-invocation: true
-allowed-tools: Read Glob Grep Bash(pytest:*) Bash(ruff:*) Bash(mypy:*) Bash(git diff:*) Bash(git log:*)
+allowed-tools: Read Glob Grep Bash(pytest:*) Bash(ruff:*) Bash(mypy:*) Bash(git diff:*) Bash(git log:*) Bash(git status:*) Bash(openspec status:*) Bash(openspec show:*) Bash(openspec validate:*)
 ---
 
-Review the implementation of feature **$0** against its spec. Read
-`specs/$0/requirements.md`, `specs/$0/design.md`, and `specs/$0/tasks.md`
-in full before looking at any code.
+Review the implementation of change **$0** against its OpenSpec artifacts.
+Before looking at any code, read in full:
 
-This skill is read-only analysis — it reports findings, it does not edit
-code or spec files.
+- `openspec/changes/$0/proposal.md`
+- every `openspec/changes/$0/specs/**/spec.md` (the requirements and scenarios)
+- `openspec/changes/$0/design.md`
+- `openspec/changes/$0/tasks.md`
+
+If the change folder doesn't exist, check `openspec/changes/archive/` and say
+whether it's already archived; review the archived copy only if the user asks.
+Run `openspec validate $0` and report any errors.
+
+This skill is read-only analysis. It reports findings; it does not edit code,
+specs or any other file.
 
 ## Checks to run
 
-1. **Task completion** — every checked-off task in tasks.md must have
-   corresponding code at the file path it named. Flag any checked task
-   whose file doesn't exist or clearly doesn't do what the task described.
-   Flag any unchecked task that actually does have an implementation
-   (tasks.md is stale).
-2. **Requirements coverage** — every acceptance criterion in
-   requirements.md should be traceable to at least one task/test. Flag
-   gaps.
-3. **DDD layering purity**, per `.claude/rules/structure.md`:
-   - `domain/` files must import no framework/infrastructure packages
-     (no ORM, no HTTP client, no framework request/response types).
-   - `application/` files must not talk to the database/HTTP directly —
-     only through repository interfaces defined in `domain/`.
-   - Repository interfaces (ports) live in `domain/`; implementations
-     (adapters) live in `infrastructure/`.
-4. **Single Responsibility** — for each new/changed class or module,
-   check it against the "Single Responsibility Check" table in design.md.
-   Flag any class/function that has grown a second responsibility beyond
-   what's documented, or any responsibility documented but not reflected
-   in the code.
-5. **Test coverage** — `tests/` should mirror the `src/` tree for
-   everything touched. Run `pytest` for the affected paths, `ruff check`,
-   and `mypy` on changed files; report failures.
-6. **Scope discipline** — use `git diff`/`git log` to confirm changed
-   files match what tasks.md scoped for this feature; flag unrelated
-   changes bundled in.
+1. **Task completion** - every checked task in tasks.md has code at the file
+   it names that does what it describes. Flag checked tasks with no matching
+   code, and unchecked tasks that are actually done (stale tasks.md).
+2. **Scenario coverage** - every `#### Scenario` in the change's specs is
+   traceable to at least one test. Flag scenarios with no test, and tests
+   that contradict a scenario's THEN.
+3. **DDD layering**, per `.claude/rules/domain-driven-design.md` and
+   `.claude/rules/structure.md`:
+   - `domain/` imports no framework or infrastructure packages.
+   - `application/` reaches the database or network only through ports
+     defined in `domain/`, and holds no business rules.
+   - Ports live in `domain/`, adapters in `infrastructure/`.
+   - `api/` depends on `application/`, never on `domain/` directly.
+   - No DDD pattern was introduced without a justification in design.md.
+4. **Ubiquitous language** - class, method and module names use the terms
+   in `docs/domain/glossary.md`; flag synonyms for existing terms and new
+   domain terms that were not added to the glossary.
+5. **Single Responsibility** - each new or changed class/module matches its
+   row in design.md's Single Responsibility Check. Flag anything that has
+   grown a second responsibility, and rows not reflected in the code. Apply
+   `.claude/rules/solid-principles.md`.
+6. **Checks** - run `ruff check`, `mypy` on changed files and `pytest` for the
+   affected test paths; report failures.
+7. **Scope** - use `git status`, `git diff` and `git log` to confirm the
+   changed files match what tasks.md scoped; flag unrelated changes.
 
 ## Reporting
 
-Summarize findings grouped by severity (blocking vs. non-blocking).
-For each finding, cite the file/line and the specific requirements.md,
-design.md, or tasks.md item it violates. Do not fix issues yourself —
-this skill only reports; fixes go back through `/implement-task` (or a
-`/spec-design` revision if the design itself needs to change).
+Group findings as **Blocking** or **Non-blocking**. For each, cite the
+file/line and the specific requirement, scenario, design.md section or task
+it violates. End with one line: ready to archive, or not.
+
+Fixes go back through `/openspec-apply-change` (code) or
+`/openspec-update-change` (if the design or specs themselves are wrong).
