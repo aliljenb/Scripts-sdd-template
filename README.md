@@ -1,150 +1,95 @@
-# sdd-template
+# sdd-openspec-template
 
-A template for Spec-Driven Development (SDD), in the style of AWS Kiro, that
-works with [Claude Code](https://claude.com/claude-code) and
-[Kiro CLI](https://kiro.dev). It scaffolds a Python (backend) / React (frontend)
-project where every feature moves through an explicit, phase-gated
-workflow — requirements → design → tasks → implementation → review —
-and the backend is built following Domain-Driven Design (DDD) with strict
-adherence to the Single Responsibility Principle (SRP).
+A template for spec-driven development with
+[OpenSpec](https://github.com/Fission-AI/OpenSpec), keeping the parts of
+[Scripts-sdd-template](https://github.com/aliljenb/Scripts-sdd-template) that
+matter most: a Domain-Driven Design, a Single Responsibility check, and a
+read-only review. It scaffolds a Python (backend) / React (frontend) project.
+
+## What it adds to OpenSpec
+
+| | Where |
+|---|---|
+| DDD design template (aggregates, entities, value objects, ports, layers) | `openspec/schemas/ddd-spec-driven/templates/design.md` |
+| Single Responsibility Check table, required in every design | same file + schema instruction |
+| Capabilities grouped by bounded context (`<context>/<capability>`) | proposal instruction, `docs/domain/bounded-contexts.md` |
+| File-by-file tasks, grouped domain → application → infrastructure → API → frontend | `templates/tasks.md` + tasks instruction |
+| Implementation one task group at a time, with ruff, mypy and pytest | `apply` instruction + `openspec/config.yaml` |
+| `/review` - read-only, forked context, checks code against the change | `.claude/skills/review/` |
+| `/review-specs` - read-only review of proposal and specs | `.claude/skills/review-specs/` |
+| DDD, SRP, structure, backend, frontend and testing rules | `.claude/rules/` |
+
+## Setup
+
+Requires Node.js 22.20+.
+
+```bash
+npm install -g @fission-ai/openspec@latest
+
+# Step-by-step workflows instead of the all-in-one /openspec-propose
+openspec config set profile custom
+openspec config set workflows '["explore","new","continue","apply","update","verify","sync","archive"]'
+
+# In the new project: generate OpenSpec's skills for your tools
+openspec init --tools claude,opencode --scope project
+```
+
+Pick the tools you use (`openspec init --help` lists them). Commit the
+generated `.agents/skills/` and the links in `.claude/skills/` so the repo
+works for everyone; refresh them with `openspec update` after upgrading.
+
+Then:
+
+1. Fill in `.claude/rules/product.md` (vision, users, goals).
+2. Add your bounded contexts to `docs/domain/bounded-contexts.md` and terms
+   to `docs/domain/glossary.md`.
+3. Update `.claude/rules/tech.md` and the `context:` in
+   `openspec/config.yaml` if the stack differs.
 
 ## Workflow
 
-Each feature gets its own spec directory under `specs/<feature-name>/`
-containing `requirements.md`, `design.md`, and `tasks.md`. A phase file
-must be explicitly marked `Approved` before the next phase's command may
-run — the agent will refuse to skip ahead.
-
 | Step | Command | Produces |
 |------|---------|----------|
-| 1 | `/spec-new <feature-name>` | Scaffolds `specs/<feature-name>/` from the templates |
-| 2 | `/spec-requirements <feature-name>` | `requirements.md` — user stories + acceptance criteria |
-| 3 | `/spec-design <feature-name>` | `design.md` — DDD domain model + layered technical design |
-| 4 | `/spec-tasks <feature-name>` | `tasks.md` — file-by-file implementation checklist |
-| 5 | `/implement-task <feature-name> [task]` | Code, implemented against the approved plan |
-| 6 | `/review <feature-name>` | An audit of the implementation against the spec |
+| 0 | `/openspec-explore` (optional) | A clearer idea; nothing written unless you ask |
+| 1 | `/openspec-new-change <name>` | `openspec/changes/<name>/` |
+| 2 | `/openspec-continue-change` | `proposal.md` - why, and which capability |
+| 3 | `/openspec-continue-change` | `specs/<context>/<capability>/spec.md` - requirements + scenarios |
+|   | `/review-specs <name>` (optional) | Findings on the specs |
+| 4 | `/openspec-continue-change` | `design.md` - DDD model, layers, SRP check |
+| 5 | `/openspec-continue-change` | `tasks.md` - file-by-file checklist |
+| 6 | `/openspec-apply-change <name>` | Code, one task group per run |
+| 7 | `/review <name>` | Blocking / non-blocking findings |
+| 8 | `/openspec-archive-change <name>` | Specs merged into `openspec/specs/`, change archived |
 
-No code is written in `src/` or `frontend/src/` until the Tasks phase is
-approved — Requirements and Design are planning-only.
+`continue` writes one artifact and stops, so running it again is your
+approval of the previous one. Start implementation in a fresh session; the
+plan lives in files.
 
-## Domain-Driven Design & SRP
+Revise planning artifacts with `/openspec-update-change`.
 
-Backend code is organized into DDD layers, each with one job:
+## What changed from Scripts-sdd-template
 
-- **`domain/`** — pure business logic (entities, value objects, domain
-  events/exceptions, repository interfaces). Zero framework or
-  infrastructure imports.
-- **`application/`** — use cases (commands/queries) that orchestrate
-  domain objects. No direct database/HTTP calls — only through
-  repository ports.
-- **`infrastructure/`** — adapters: ORM models, migrations, concrete
-  repository implementations.
-- **`api/`** — FastAPI routers, request/response schemas, DI wiring.
+- **Lasting specs.** Changes are deltas that merge into
+  `openspec/specs/<context>/<capability>/spec.md`, so current behaviour is
+  written down in one place per capability.
+- **Requirements** are OpenSpec specs (requirements with WHEN/THEN
+  scenarios) instead of user stories.
+- **No hard phase gates.** Approval is running the next step; there's no
+  `Status: Approved` check. Design always comes after specs, and tasks after
+  design, because the schema requires them.
+- **No per-phase model or write limits** for OpenSpec's own skills; they're
+  generated and overwritten by `openspec update`. `/review` still runs on
+  Opus in a forked context.
+- **Kiro agents and the `spec-*` skills are gone**; OpenSpec generates
+  skills for Kiro, OpenCode, Copilot and others.
 
-Every design and its implementation are checked against the Single
-Responsibility Principle — each module/class should have exactly one
-reason to change. See `.claude/rules/backend.md` and
-`.claude/rules/frontend.md` for the enforced conventions.
+## Changing the workflow
 
-## Project structure
-
-```
-<Project>/
-├── .claude/
-│   ├── skills/           # shared: one skill per phase (+ domain-model)
-│   ├── rules/            # shared: steering docs & phase-gate rules
-│   └── settings.json     # Claude Code permissions
-├── .kiro/
-│   ├── agents/           # Kiro: per-phase agents
-│   └── prompts/          # Kiro: slash commands
-├── AGENTS.md             # tool-neutral entry point / index
-├── CLAUDE.md             # imports AGENTS.md for Claude Code
-├── frontend/
-│   └── src/
-├── specs/
-│   └── <feature-name>/
-│       ├── requirements.md
-│       ├── design.md
-│       └── tasks.md
-├── src/<python_module>/
-│   ├── domain/
-│   ├── application/
-│   ├── infrastructure/
-│   └── api/
-└── tests/
-```
-
-See `.claude/rules/structure.md` for the full layout and conventions, and
-`.claude/rules/tech.md` for the stack (Python 3.12+, pip, pytest, ruff,
-mypy).
-
-## Getting started
-
-1. Fill in `.claude/rules/product.md` with the product you're actually
-   building (vision, users, goals); domain terms go in
-   `docs/domain/glossary.md` — the agent reads this before
-   drafting requirements or design so it doesn't invent product intent.
-2. Update `.claude/rules/tech.md` if the stack differs from the defaults.
-3. Run `/spec-new <feature-name>` to start your first feature.
-
-## Shared files and per-tool layers
-
-Everything that defines the workflow is shared, so there is one copy to
-maintain:
-
-| Shared file(s) | What it holds | How each tool finds it |
-|---|---|---|
-| `AGENTS.md` | Project index | Kiro reads it directly; Claude Code through `CLAUDE.md` (`@AGENTS.md`) |
-| `.claude/rules/*.md` | Rules | Claude Code natively (`paths` frontmatter scopes `backend` and `frontend`); Kiro via each agent's `file://` resources |
-| `.claude/skills/*/SKILL.md` | Phase skills + templates | Claude Code natively; Kiro via each agent's resources |
-
-Each tool then has a thin layer that picks the model and limits what each
-phase may do:
-
-| | Per-phase model | Per-phase file-write limits | How you run a phase |
-|---|---|---|---|
-| **Claude Code** | `model:` in each `SKILL.md` | No — instruction only | `/spec-design <feature>` |
-| **Kiro CLI** | `model:` in `.kiro/agents/*.md` | Yes — `permissions` in each agent | `kiro-cli chat --agent sdd-design`, then `/spec-design <feature>` |
-
-Both tools use the same model split:
-
-| Phase | Model tier | Edits allowed | Shell |
-|---|---|---|---|
-| `/spec-new` | Haiku | `specs/**` | none |
-| `/spec-requirements` | Opus | `specs/*/requirements.md` | none |
-| `/spec-design` | Opus | `specs/*/design.md`, `docs/domain/glossary.md`, `docs/domain/bounded-contexts.md` | none |
-| `/spec-tasks` | Sonnet | `specs/*/tasks.md` | none |
-| `/implement-task` | Sonnet | any file | `pytest`, `ruff`, `mypy`, `git` pre-approved |
-| `/review` | Opus | nothing (read-only) | `pytest`, `ruff`, `mypy`, `git diff`, `git log` pre-approved |
-
-`specs/**/prompt(s).txt` can't be read in Claude Code or Kiro.
-
-## Claude Code
-
-The phase skills are slash commands and set their model with Claude Code
-aliases (`haiku`, `sonnet`, `opus`). Things to know:
-
-- A skill's `model` applies only to the turn that invokes it. For phases
-  with back-and-forth (`/spec-requirements`, `/spec-design`), use
-  `/model opus` for the session so follow-up turns stay on Opus.
-- `/review` uses `context: fork`, so it runs in a subagent without the
-  implementer's context.
-- There are no per-phase write limits; the phase skills' "Only write to"
-  rules are followed as instructions.
-
-## Kiro CLI
-
-Start the phase's agent, then run its prompt:
+Edit `openspec/schemas/ddd-spec-driven/schema.yaml` (instructions and
+dependencies) and `templates/`, then check it:
 
 ```bash
-kiro-cli chat --agent sdd-design
-> /spec-design my-feature
+openspec schema validate ddd-spec-driven
 ```
 
-Each agent in `.kiro/agents/` loads only the rules its phase needs plus its
-phase skill, and its `permissions` block limits file writes and shell
-commands. The prompts in `.kiro/prompts/` refuse to run under the wrong
-agent. The agents use the CLI V3 `permissions` format.
-
-- Model IDs must match Kiro's model service; check with `/model` and update
-  `model:` in `.kiro/agents/*.md` if they differ.
+Don't edit the generated skills in `.agents/skills/`.

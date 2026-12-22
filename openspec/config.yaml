@@ -1,0 +1,18 @@
+schema: ddd-spec-driven
+skillsScope: project
+
+# Injected into every artifact. Keep it short: rules live in .claude/rules/.
+context: |
+  Python 3.12 backend (pip, pytest, ruff, mypy) and React frontend.
+  Backend follows Domain-Driven Design: api -> application -> domain <- infrastructure.
+  Every module and class has a single responsibility.
+  Product: .claude/rules/product.md. Stack: .claude/rules/tech.md.
+  Domain language: docs/domain/glossary.md and docs/domain/bounded-contexts.md.
+
+operations:
+  apply:
+    guidance:
+      - Implement one task group, run ruff, mypy and pytest, then stop for review.
+  archive:
+    guidance:
+      - Archive only after /review reports no blocking findings.
