@@ -302,7 +302,9 @@ apply:
   tracks: tasks.md
   instruction: |
     Read design.md first; it is the source of truth for behaviour, invariants and
-    layering. Implement one task group at a time, in order, then stop for review.
+    layering. Implement all remaining task groups in order; stop early only if
+    checks keep failing, a task can't be built as written, or the user asked for
+    one group.
     For each task: write the code in the exact file it names, keep domain/ free of
     framework imports, keep application/ free of direct I/O, and split anything that
     grows a second responsibility beyond design.md's Single Responsibility Check.

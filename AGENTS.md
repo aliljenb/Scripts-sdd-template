@@ -16,8 +16,10 @@ modify one capability in one bounded context; if it needs more, split it.
    before running it again; never write the next artifact unasked.
    - `/review-specs <change-name>` (optional) - read-only review of proposal
      and specs before design.
-4. `/openspec-apply-change <change-name>` - implement one task group at a
-   time, then stop. Start it in a fresh session.
+4. `/openspec-apply-change <change-name>` - implement all remaining task groups
+   in order, running ruff, mypy and pytest after each. Stop early only if checks
+   keep failing, a task can't be built as written, or the user asked for one
+   group. Start it in a fresh session.
 5. `/review <change-name>` - read-only review of code against the change.
 6. `/openspec-archive-change <change-name>` - merge the change's specs into
    `openspec/specs/` and archive it, once review has no blocking findings.
