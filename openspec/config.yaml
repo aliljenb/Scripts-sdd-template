@@ -12,7 +12,8 @@ context: |
 operations:
   apply:
     guidance:
-      - Implement one task group, run ruff, mypy and pytest, then stop for review.
+      - Implement all remaining task groups in order. After each group, run ruff, mypy and pytest.
+      - Stop only if checks keep failing, a task can't be built as written, or the user specifically asked for one group.
   archive:
     guidance:
       - Archive only after /review reports no blocking findings.
