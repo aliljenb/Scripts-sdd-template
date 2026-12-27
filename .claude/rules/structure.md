@@ -22,7 +22,7 @@
 │   └── settings.json                  # Claude Code permissions
 ├── .opencode/
 │   ├── agents/sdd-reviewer.md         # read-only reviewer subagent
-│   └── commands/                      # /review and /review-specs, wrapping .claude/skills/
+│   └── commands/                      # /openspec-* and /review*, wrapping the skills
 ├── opencode.json                      # loads .claude/rules/ into OpenCode
 ├── AGENTS.md                          # tool-neutral index/entry point
 ├── CLAUDE.md                          # imports AGENTS.md for Claude Code
