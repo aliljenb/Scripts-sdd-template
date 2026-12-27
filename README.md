@@ -18,6 +18,7 @@ read-only review. It scaffolds a Python (backend) / React (frontend) project.
 | `/review` - read-only, forked context, checks code against the change | `.claude/skills/review/` |
 | `/review-specs` - read-only review of proposal and specs | `.claude/skills/review-specs/` |
 | DDD, SRP, structure, backend, frontend and testing rules | `.claude/rules/` |
+| OpenCode support for the rules and both reviews | `opencode.json`, `.opencode/` |
 
 ## Setup
 
@@ -46,7 +47,27 @@ Then:
 3. Update `.claude/rules/tech.md` and the `context:` in
    `openspec/config.yaml` if the stack differs.
 
+## Claude Code and OpenCode
+
+Both tools use the same rules, skills and workflow. `.claude/` holds the
+only copy of the rules and review instructions; the OpenCode files point to it.
+Tested with OpenCode 2.3; the config uses the v2 format.
+
+| | Claude Code | OpenCode |
+|---|---|---|
+| Entry point | `CLAUDE.md` → `AGENTS.md` | `AGENTS.md` |
+| `.claude/rules/` | Loaded automatically; backend and frontend rules only for matching files | All loaded every session, through `opencode.json` |
+| `openspec-*` steps | `/openspec-new-change` | `@openspec-new-change`, or pick from `/skills` |
+| `/review`, `/review-specs` | Skills in `.claude/skills/` | Commands in `.opencode/commands/`, run by the `sdd-reviewer` subagent |
+| Review model | Opus | The session's model; set `model:` in `.opencode/agents/sdd-reviewer.md` to pin one |
+
+The reviewer can't use OpenCode's edit tools, and can only run the shell
+commands listed in `.opencode/agents/sdd-reviewer.md`. If you allow a new
+command in a review skill's `allowed-tools`, add it there too.
+
 ## Workflow
+
+In OpenCode, write the `openspec-*` steps with `@` instead of `/`.
 
 | Step | Command | Produces |
 |------|---------|----------|
