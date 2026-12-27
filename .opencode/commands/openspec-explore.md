@@ -1,4 +1,5 @@
 ---
+model: anthropic/claude-opus-5-6
 description: SDD - Think an idea through before or during a change
 ---
 

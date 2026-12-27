@@ -1,4 +1,5 @@
 ---
+model: anthropic/claude-opus-5-6
 description: SDD - Revise the change's planning artifacts
 ---
 

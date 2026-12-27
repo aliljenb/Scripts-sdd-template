@@ -1,4 +1,5 @@
 ---
+model: anthropic/claude-haiku-5-5
 description: SDD - Scaffold a new change
 ---
 

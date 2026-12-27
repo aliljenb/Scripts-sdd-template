@@ -1,4 +1,5 @@
 ---
+model: anthropic/claude-opus-5-6
 description: SDD - Review a change's implementation against its OpenSpec artifacts
 agent: sdd-reviewer
 subagent: true

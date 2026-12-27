@@ -1,4 +1,5 @@
 ---
+model: anthropic/claude-opus-5-6
 description: SDD - Write the change's next artifact, then stop
 ---
 
