@@ -34,6 +34,8 @@ and the user has asked for implementation.
 - `openspec/schemas/ddd-spec-driven/` - the workflow: instructions and templates
 - `openspec/config.yaml` - project context injected into every artifact
 - `docs/domain/` - glossary and bounded-context map
+- `.claude/skills/review*/` - the review instructions, shared by every tool
+- `opencode.json`, `.opencode/` - OpenCode wiring (rules, review commands, reviewer agent)
 
 ## Rules
 
