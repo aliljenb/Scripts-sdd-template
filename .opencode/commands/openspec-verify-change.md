@@ -1,5 +1,5 @@
 ---
-model: anthropic/claude-sonnet-5-6
+model: claude-agent/opus
 description: SDD - Check that the implementation matches the change
 ---
 

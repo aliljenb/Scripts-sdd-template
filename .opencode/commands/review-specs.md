@@ -1,5 +1,5 @@
 ---
-model: anthropic/claude-opus-5-6
+model: claude-agent/opus
 description: SDD - Review a change's proposal and specs before design
 agent: sdd-reviewer
 subagent: true

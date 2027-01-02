@@ -1,5 +1,5 @@
 ---
-model: anthropic/claude-opus-5-6
+model: claude-agent/opus
 description: SDD - Create a change and write all its planning artifacts
 ---
 
